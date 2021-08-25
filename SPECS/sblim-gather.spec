@@ -3,7 +3,7 @@
 
 Name:           sblim-gather
 Version:        2.2.9
-Release:        23%{?dist}
+Release:        24%{?dist}
 Summary:        SBLIM Gatherer
 
 License:        EPL
@@ -42,6 +42,10 @@ Patch6:         sblim-gather-2.2.9-prov-reg-sfcb-systemd.patch
 Patch7:         sblim-gather-2.2.9-remove-assoc-conflict.patch
 # Patch9: fix link fail with gcc-10 (patch by Jeff Law)
 Patch9:         sblim-gather-2.2.9-inline.patch
+# Patch10: fix important issues found by coverity scan
+Patch10:        sblim-gather-2.2.9-covscan-fixes.patch
+# Patch11: fix incorrect use of temporary paths
+Patch11:        sblim-gather-2.2.9-fix-use-of-temp-paths.patch
 
 Requires:       cim-server
 Requires(post): systemd
@@ -99,6 +103,8 @@ tar xfvz %{SOURCE4}
 %patch7 -p1 -b .remove-assoc-conflict
 %patch8 -p1 -b .remove-cxx-check
 %patch9 -p1 -b .inline
+%patch10 -p1 -b .covscan-fixes
+%patch11 -p1 -b .fix-use-of-temp-paths
 
 %build
 %ifarch s390 s390x ppc ppc64
@@ -294,6 +300,12 @@ fi
 %ldconfig_postun provider
 
 %changelog
+* Tue Aug 24 2021 Vitezslav Crhonek <vcrhonek@redhat.com> - 2.2.9-24
+- Fix important coverity issues
+  Resolves: #1989603
+- Fix incorrect use of temporary paths
+  Resolves: #1989605
+
 * Wed Jul 21 2021 Vitezslav Crhonek <vcrhonek@redhat.com> - 2.2.9-23
 - Fix undefined symbol in libmetricKvm plugin
 - Fix tmpfiles path
